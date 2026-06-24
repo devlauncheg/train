@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>High Performance</title>
+
+
+<link rel="stylesheet" href="style.css">
+
+
+<link rel="stylesheet"
+href="https://unpkg.com/leaflet/dist/leaflet.css">
+
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+</head>
+
+
+
+<body>
+
+
+<!-- LOGIN -->
+
+<div id="login">
+
+
+<div class="login-card">
+
+
+<div class="logo">
+HP
+</div>
+
+
+<h1>
+HIGH PERFORMANCE
+</h1>
+
+
+<p>
+Athlete Training System
+</p>
+
+
+<input id="username"
+placeholder="Username">
+
+
+
+<input id="password"
+type="password"
+placeholder="Password">
+
+
+
+<button onclick="login()">
+
+LOGIN
+
+</button>
+
+
+<p id="error"></p>
+
+
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<!-- APP -->
+
+
+<div id="app" class="hidden">
+
+
+
+<header>
+
+<h2>
+HP
+</h2>
+
+
+<div class="avatar">
+YA
+</div>
+
+
+</header>
+
+
+
+
+
+
+
+<!-- HOME -->
+
+<section id="home">
+
+
+
+<h1>
+Welcome 👋
+</h1>
+
+
+<p class="gray">
+YOUSEF ASHRAF ELTAHAWY
+</p>
+
+
+
+
+
+<div class="stats">
+
+
+<div>
+<h2 id="totalKm">0</h2>
+<p>KM</p>
+</div>
+
+
+
+<div>
+<h2 id="totalWorkouts">0</h2>
+<p>Workouts</p>
+</div>
+
+
+
+<div>
+<h2 id="load">0</h2>
+<p>Load</p>
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h3>
+Weather
+</h3>
+
+
+<div id="weather">
+Enable location to get weather
+</div>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h3>
+Performance Analysis
+</h3>
+
+
+<p id="analysis">
+No workouts yet
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+<h3>
+Weekly Progress
+</h3>
+
+
+<canvas id="chart"></canvas>
+
+
+</div>
+
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- TRAIN -->
+
+
+<section id="train" class="hidden">
+
+
+
+<div class="card">
+
+
+<h1>
+Training
+</h1>
+
+
+
+
+<select id="sport"
+onchange="changeSport()">
+
+
+
+<option value="RUN">
+🏃 Running
+</option>
+
+
+<option value="CYCLE">
+🚴 Cycling
+</option>
+
+
+<option value="ERG">
+🚣 Ergometer
+</option>
+
+
+<option value="ROW">
+🌊 Rowing
+</option>
+
+
+
+</select>
+
+
+
+
+
+
+
+<div id="gpsBox">
+
+
+<div id="map"></div>
+
+
+<h1 id="distance">
+0 KM
+</h1>
+
+
+<p id="time">
+00:00
+</p>
+
+
+<p id="pace">
+PACE
+</p>
+
+
+<p id="speed">
+SPEED
+</p>
+
+
+</div>
+
+
+
+
+
+
+
+
+
+<div id="manualBox" class="hidden">
+
+
+
+<input id="mDistance"
+placeholder="Distance">
+
+
+<input id="mTime"
+placeholder="Time">
+
+
+<input id="mPace"
+placeholder="Pace">
+
+
+<input id="mWatts"
+placeholder="Average Watts">
+
+
+<input id="mStroke"
+placeholder="Stroke Rate">
+
+
+<input id="mCalories"
+placeholder="Calories">
+
+
+<button onclick="saveManual()">
+SAVE
+</button>
+
+
+
+</div>
+
+
+
+
+
+
+<button onclick="startWorkout()">
+START
+</button>
+
+
+
+<button onclick="stopWorkout()">
+STOP
+</button>
+
+
+<button onclick="shareWorkout()">
+SHARE
+</button>
+
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- ACTIVITIES -->
+
+
+<section id="activities" class="hidden">
+
+
+<h1>
+Activities
+</h1>
+
+
+<div id="activityList">
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- GOALS -->
+
+
+<section id="goals" class="hidden">
+
+
+<h1>
+Goals
+</h1>
+
+
+
+<div class="card">
+
+
+<h3>
+Weekly Goal 20 KM
+</h3>
+
+
+<progress id="weeklyGoal"
+value="0"
+max="20">
+
+</progress>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+
+<h3>
+Monthly Goal 100 KM
+</h3>
+
+
+<progress id="monthlyGoal"
+value="0"
+max="100">
+
+</progress>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+
+
+<!-- PROFILE -->
+
+
+<section id="profile" class="hidden">
+
+
+
+<div class="profile-card">
+
+
+<img id="profileImage">
+
+
+
+<input type="file"
+accept="image/*"
+onchange="uploadImage(event)">
+
+
+
+<h2>
+YOUSEF ASHRAF
+</h2>
+
+
+<p>
+Rowing Athlete 🚣
+</p>
+
+
+
+</div>
+
+
+
+
+
+
+
+<div class="card">
+
+
+<h3>
+Information
+</h3>
+
+
+<p>
+Birth: 13-09-2011
+</p>
+
+
+<p>
+ID: HP-001
+</p>
+
+
+<p>
+Sport: Rowing
+</p>
+
+
+</div>
+
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- NAV -->
+
+
+<nav>
+
+
+<button onclick="page('home')">
+🏠
+</button>
+
+
+<button onclick="page('train')">
+🔥
+</button>
+
+
+<button onclick="page('activities')">
+📊
+</button>
+
+
+<button onclick="page('goals')">
+🎯
+</button>
+
+
+<button onclick="page('profile')">
+👤
+</button>
+
+
+</nav>
+
+
+
+
+
+
+
+</div>
+
+
+
+
+
+<script src="app.js"></script>
+
+
+</body>
+
+
+</html>
